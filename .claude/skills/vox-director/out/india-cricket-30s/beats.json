@@ -1,0 +1,95 @@
+{
+  "project": "india-cricket-30s",
+  "topic": "Why India loves cricket",
+  "language": "en",
+  "aspect": "9:16",
+  "style": "collage",
+  "provider": "atlas_cloud",
+  "theme": "",
+  "arc": "hook_payoff",
+  "video_model": "google/gemini-omni-flash/image-to-video",
+  "image_model": "google/nano-banana-2/text-to-image",
+  "image_resolution": "1k",
+  "video_resolution": "720p",
+  "motion_style": "punchy",
+  "constraints": "strict",
+  "voice": {"voice_id": "leo", "language": "en", "speed": 1.05},
+  "music": "upbeat Indian-fusion score, dhol and tabla rhythm under a cinematic stadium build, festive and rising, instrumental, no vocals",
+  "caption_style": "white",
+  "captions": true,
+  "watermark": "",
+  "beats": [
+    {
+      "id": 1, "title_cn": "", "title_en": "1.4 BILLION FANS",
+      "bg": "saffron orange", "feel": "huge, electric, crowded", "hook": "surprising_stat",
+      "narration": "One country. One point four billion people. One obsession.",
+      "shots": [
+        {"id": "a", "dur": 4, "title": true, "shot_size": "EST_WIDE", "camera_move": "push_in",
+         "scene": "a packed Indian stadium crowd as halftone paper cut-outs, waving tricolour flags, a giant red cricket ball rising like a sun behind them",
+         "element_motion": "flags wave, the crowd bobs up and down, paper confetti bursts upward, the cricket ball glows and pulses"}
+      ]
+    },
+    {
+      "id": 2, "title_cn": "", "title_en": "AN EMPIRE'S GAME",
+      "bg": "faded imperial navy", "feel": "colonial, stiff, sepia", "hook": "",
+      "narration": "Cricket arrived with the British Empire, a gentleman's game for the rulers.",
+      "shots": [
+        {"id": "a", "dur": 3, "title": true, "shot_size": "WIDE", "camera_move": "pan",
+         "scene": "sepia cut-outs of colonial-era cricketers in white flannels on a manicured pitch, a steamship and an old map of the subcontinent behind them",
+         "element_motion": "the steamship slides across the map, players shift stiffly, a torn newspaper scrap flutters"},
+        {"id": "b", "dur": 3, "title": false, "shot_size": "CLOSE", "camera_move": "parallax",
+         "scene": "close-up of an antique wooden cricket bat and a vintage leather ball on a scorecard clipping, a wax seal stamp beside them",
+         "element_motion": "the ball rolls slowly, the scorecard edge curls, dust specks drift"}
+      ]
+    },
+    {
+      "id": 3, "title_cn": "", "title_en": "1983",
+      "bg": "electric blue", "feel": "underdog triumph, explosive", "hook": "",
+      "narration": "Then, in nineteen eighty-three, India's underdogs beat the giants and won the World Cup.",
+      "shots": [
+        {"id": "a", "dur": 3, "title": true, "shot_size": "WIDE", "camera_move": "tilt",
+         "scene": "an anonymous cut-out silhouette of a captain in a blue jersey lifting a golden trophy high on a balcony, newspaper headlines exploding around him",
+         "element_motion": "the trophy rises, newspaper clippings burst outward, a paper starburst spins behind, a paper plane flies across the frame"},
+        {"id": "b", "dur": 3, "title": false, "shot_size": "DETAIL", "camera_move": "push_in",
+         "scene": "a golden trophy cut-out on a torn front page reading 'WORLD CHAMPIONS', halftone sunburst rays behind",
+         "element_motion": "the trophy gleams, the sunburst rays pulse outward, paper confetti falls"}
+      ]
+    },
+    {
+      "id": 4, "title_cn": "", "title_en": "GULLY CRICKET",
+      "bg": "warm turmeric yellow", "feel": "street, playful, everyday", "hook": "",
+      "narration": "Now it's everywhere. In gullies and rooftops, with a tennis ball and a brick for stumps.",
+      "shots": [
+        {"id": "a", "dur": 3, "title": true, "shot_size": "WIDE", "camera_move": "parallax",
+         "scene": "kids playing cricket in a narrow Indian street, auto-rickshaw, hanging laundry lines, rooftop water tanks, a stack of bricks as stumps",
+         "element_motion": "a boy swings the bat, the tennis ball arcs across, laundry sways, the auto-rickshaw slides past"},
+        {"id": "b", "dur": 3, "title": false, "shot_size": "CLOSE", "camera_move": "pull_out",
+         "scene": "close-up of a taped-up tennis ball hitting a stack of bricks used as stumps, chalk lines on the street",
+         "element_motion": "the ball strikes the bricks, the top brick tumbles, chalk dust scatters"}
+      ]
+    },
+    {
+      "id": 5, "title_cn": "", "title_en": "ONE LANGUAGE",
+      "bg": "deep green", "feel": "unity, warm, together", "hook": "",
+      "narration": "Different languages, states and faiths, but cricket is the one language everyone speaks.",
+      "shots": [
+        {"id": "a", "dur": 3, "title": true, "shot_size": "EST_WIDE", "camera_move": "pan",
+         "scene": "a cut-out paper map of India stitched from many colourful patches, families from different regions gathered around one old television showing a match",
+         "element_motion": "map patches lift and settle, people cheer and raise arms, the TV screen flickers"},
+        {"id": "b", "dur": 3, "title": false, "shot_size": "CLOSE", "camera_move": "push_in",
+         "scene": "many hands of different skin tones holding one cricket ball together, script scraps in several Indian alphabets around them",
+         "element_motion": "the hands rise together, script scraps flutter around in a circle"}
+      ]
+    },
+    {
+      "id": 6, "title_cn": "", "title_en": "NOT JUST A GAME",
+      "bg": "tricolour saffron white green", "feel": "proud, festive, final", "hook": "",
+      "narration": "In India, cricket isn't just a sport. It's a festival that never ends.",
+      "shots": [
+        {"id": "a", "dur": 4, "title": true, "shot_size": "WIDE", "camera_move": "static",
+         "scene": "a festive collage of firecrackers, diyas, marigold garlands and a cricket bat and ball at the centre, fireworks over a stadium",
+         "element_motion": "fireworks burst, marigold petals drift down, diyas flicker, the bat gently rocks"}
+      ]
+    }
+  ]
+}
