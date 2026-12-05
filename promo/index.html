@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="hi">
+<!-- Made with the Bang Motion skill v1.19.0 by Bang Tutorial (https://youtube.com/bangtutorial) - MIT -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quick Sync — 20s promo (9:16)</title>
+<!--
+  STYLE BRIEF
+  Produk + perasaan   : Quick Sync with Claude (PWA: 5-min call with 4 Claude personas) — quick, warm, playful
+  Konsep              : kandidat 8 Angka hidup (timer 5:00) / 9 Satu fitur didemo penuh (satu pertanyaan → 4 jawaban) /
+                        10 Tanya → jawab diegetik  → dipilih: 8 + 9 (induk 8). Produk ini ADALAH timer 5 menit; timer jadi benang merah.
+  Sidik jari          : angka hidup · 6 babak · 5:00 → avatar → tile tim → chip → tile bicara → jam/logo · pembuka angka raksasa · penutup jam jadi logo
+  Palet               : utama #c96442 (stroke logo) · latar #16181d (theme_color) · aksen #8ab4f8 (border speaking) · krem #f4ede4 (turunan: kertas hangat dari oranye)
+  Font                : Bricolage Grotesque (display) · Roboto (UI mockup, font sistem Android produk)
+  Penekanan           : tanpa sorotan kata; titik dua timer + kata kunci berwarna oranye saja
+  Latar               : sinematik gelap hangat → medan oranye poster di penutup (pemicu: jari-jari asterisk memancar)
+  Tanda tangan gerak  : asterisk 8 jari-jari berputar lalu snap (avatar, jam, logo)
+  Gerak latar (§7c)   : bentuk besar berputar lambat (asterisk hantu) + grain hidup + cahaya bernapas
+  Permukaan (§7d)     : gradien hangat + cahaya radial + grain
+  Render objek (§7e)  : flat
+  Transisi            : push-through titik ":" → iris ke avatar oranye; jam membesar dari timer; cut gelap di loop
+  Momen istimewa      : timer 0:00 → jam putih dengan 8 jarum berputar → snap jadi logo Quick Sync
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+:root{--or:#c96442;--base:#16181d;--blue:#8ab4f8;--cream:#f4ede4;--tile:#2b2e35;--ink:#e8eaed}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:#000;overflow:hidden}
+#filters{position:fixed;width:0;height:0;opacity:0;pointer-events:none}
+#stage{position:fixed;left:50%;top:50%;width:1080px;height:1920px;transform:translate(-50%,-50%);overflow:hidden;
+  background:var(--base);font-family:"Bricolage Grotesque",system-ui,sans-serif;color:#fff}
+.L{position:absolute;inset:0;pointer-events:none}
+/* latar: gradien hangat + cahaya + asterisk hantu + grain */
+#bg{background:radial-gradient(90% 55% at 30% 18%,#2a201d 0%,transparent 70%),linear-gradient(180deg,#1b1a1e 0%,#16181d 55%,#120f10 100%)}
+#glow{width:1400px;height:1400px;left:-160px;top:500px;right:auto;bottom:auto;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,100,66,.30) 0%,rgba(201,100,66,.08) 40%,transparent 68%)}
+.ghost{position:absolute;left:50%;top:50%;width:2200px;height:2200px;margin:-1100px 0 0 -1100px}
+.ghost line{stroke-width:120;stroke-linecap:round}
+#ghostA line{stroke:#c96442;opacity:.07}
+#grain{opacity:.13;mix-blend-mode:overlay;z-index:60;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* intro: angka 5:00 */
+#intro{z-index:5}
+#bigT{position:absolute;left:0;right:0;top:700px;display:flex;justify-content:center;align-items:center;
+  font-size:400px;font-weight:700;letter-spacing:-.04em;color:var(--cream);line-height:1;font-variant-numeric:tabular-nums}
+#bigT .dg{display:inline-block;width:.62em;text-align:center;opacity:0}
+#bigT .col{display:inline-flex;flex-direction:column;justify-content:center;gap:92px;width:120px;align-items:center;height:400px;opacity:0}
+#bigT .col i{display:block;width:62px;height:62px;border-radius:50%;background:var(--or)}
+#introLine{position:absolute;left:0;right:0;top:560px;text-align:center;font-size:72px;font-weight:500;color:#fff;white-space:nowrap}
+#introLine2{position:absolute;left:0;right:0;top:1150px;text-align:center;font-size:72px;font-weight:500;color:#fff;white-space:nowrap}
+#introLine2 .o, .o{color:var(--or)}
+.w{color:#fff;font-weight:700}
+.ch{display:inline-block;opacity:0;will-change:transform,opacity}
+.wd{display:inline-block;white-space:nowrap}
+
+/* app: rig kamera */
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;z-index:10}
+#breath{position:absolute;inset:0;transform-origin:540px 960px}
+#card{position:absolute;left:80px;top:420px;width:920px;height:1400px;border-radius:56px;background:var(--base);
+  box-shadow:0 40px 120px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.05);font-family:Roboto,system-ui,sans-serif;color:var(--ink)}
+#card *{position:absolute}
+.pill{left:28px;top:28px;width:772px;height:84px;border-radius:42px;background:var(--tile);display:flex;align-items:center;padding:0 30px;gap:16px;font-size:33px;font-weight:500}
+.pill>*{position:static!important}
+.pill svg{width:36px;height:36px}
+#ptimer{margin-left:auto;color:#9aa0a6;font-variant-numeric:tabular-nums;min-width:3.2ch;text-align:right}
+.gear{left:816px;top:28px;width:84px;height:84px;border-radius:50%;background:var(--tile);display:flex;align-items:center;justify-content:center}
+.gear>*{position:static!important}
+.tile{border-radius:30px;background:var(--tile);overflow:hidden;border:4px solid transparent;display:flex;align-items:center;justify-content:center}
+.tile>.av{position:static!important}
+.tile.me{left:28px;top:132px;width:864px;height:300px;background:linear-gradient(135deg,#3a3f4b,#262a31)}
+.av{width:132px;height:132px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.av svg{width:62%;height:62%;position:static!important}
+.me .av{width:190px;height:190px;background:var(--or);color:#fff;font-size:84px;font-weight:500}
+.name{left:24px;bottom:18px;font-size:29px;font-weight:500;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.wave{right:18px;top:18px;width:58px;height:58px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;gap:5px;opacity:0}
+.wave i{position:static!important;display:block;width:7px;height:20px;background:var(--base);border-radius:4px}
+.tile.spk{border-color:var(--blue);box-shadow:0 0 0 5px rgba(138,180,248,.25)}
+.cap{left:28px;top:988px;width:864px;height:170px;border-radius:26px;background:#0c0d10;padding:22px 28px}
+.cap>*{position:static!important}
+#capWho{font-size:26px;color:#9aa0a6;height:34px}
+#capTxt{font-size:38px;line-height:1.3;margin-top:6px;white-space:nowrap}
+#capTxt.empty{color:#6f747b;font-size:33px}
+.chips{left:28px;top:1176px;width:864px;height:64px;display:flex;gap:14px;overflow:hidden}
+.chips>*{position:static!important}
+.chip{flex:none;height:64px;padding:0 26px;border-radius:32px;background:var(--tile);font-size:28px;display:flex;align-items:center;white-space:nowrap}
+.bar{left:28px;top:1262px;width:864px;height:104px;border-radius:52px;background:var(--tile);display:flex;align-items:center;gap:14px;padding:0 12px 0 32px}
+.bar>*{position:static!important}
+.bar .ph{flex:1;font-size:33px;color:#80868b;white-space:nowrap}
+.ib{width:80px;height:80px;border-radius:50%;background:#3c4043;flex:none;display:flex;align-items:center;justify-content:center}
+.ib svg{width:38px;height:38px}
+.ib.send{background:var(--blue)}.ib.end{background:#d93025;width:108px;border-radius:40px}
+#tap{left:0;top:0;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:6px solid #fff;opacity:0}
+#bubble{left:470px;top:560px;width:430px;padding:20px 26px;border-radius:30px 30px 30px 8px;background:#fff;color:var(--base);
+  font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:40px;font-weight:600;line-height:1.15;opacity:0;transform-origin:0 100%}
+
+/* label layar (di luar rig) */
+#scrimT{z-index:20;background:linear-gradient(180deg,rgba(22,24,29,.97) 0%,rgba(22,24,29,.85) 16%,rgba(22,24,29,0) 30%);opacity:0}
+#scrimB{z-index:20;background:linear-gradient(0deg,rgba(22,24,29,.97) 0%,rgba(22,24,29,.85) 16%,rgba(22,24,29,0) 30%);opacity:0}
+.hd{position:absolute;z-index:21;font-weight:600;white-space:nowrap;letter-spacing:-.015em}
+#h1{left:90px;top:170px;font-size:92px}
+#h2{right:90px;top:150px;font-size:112px;text-align:right}
+#h3{left:0;right:0;top:190px;font-size:80px;text-align:center;font-weight:500}
+#h4{left:0;right:0;top:1640px;font-size:96px;text-align:center}
+
+/* penutup */
+#fin{z-index:30}
+#irisA{background:var(--or);z-index:25;opacity:0}
+#irisB{background:radial-gradient(70% 50% at 50% 40%,#c96442 0%,#b4553a 60%,#9c4630 100%);opacity:0}
+#ghostB line{stroke:#fff;opacity:.08}
+#clock{position:absolute;left:0;top:0;width:600px;height:600px;margin:-300px 0 0 -300px;border-radius:50%;background:#fff;opacity:0;
+  box-shadow:0 30px 90px rgba(0,0,0,.35)}
+#hands{position:absolute;inset:0}
+#hands line{stroke:var(--or);stroke-width:58;stroke-linecap:round}
+#rays{position:absolute;left:540px;top:820px;width:0;height:0}
+#rays i{position:absolute;left:-29px;top:0;width:58px;height:1500px;border-radius:29px;background:var(--or);transform-origin:29px 0;opacity:0}
+#wm{position:absolute;left:0;right:0;top:1060px;text-align:center;font-size:190px;font-weight:700;letter-spacing:-.035em;color:#fff;white-space:nowrap;text-shadow:0 6px 30px rgba(0,0,0,.18)}
+#tag{position:absolute;left:0;right:0;top:1300px;text-align:center;font-size:70px;font-weight:500;color:var(--cream);white-space:nowrap}
+#fade{z-index:70;background:var(--base);opacity:0}
+
+#ui{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:none;gap:12px;align-items:center;padding:10px 16px;border-radius:14px;
+  background:rgba(14,16,22,.92);color:#aab;font:13px system-ui;z-index:99}
+#ui.on{display:flex}#ui button{background:#262a34;color:#fff;border:0;padding:7px 14px;border-radius:8px;font:inherit}
+#scrub{width:320px}#clockT{font-variant-numeric:tabular-nums;min-width:5ch;text-align:right}
+</style>
+</head>
+<body>
+<svg id="filters"><defs></defs></svg>
+
+<div id="stage">
+  <div class="L" id="bg"></div>
+  <div class="L" id="glow"></div>
+  <svg class="ghost" id="ghostA" viewBox="-12 -12 24 24"><g><line x1="0" y1="-9" x2="0" y2="9"/><line x1="-9" y1="0" x2="9" y2="0"/><line x1="-6.4" y1="-6.4" x2="6.4" y2="6.4"/><line x1="6.4" y1="-6.4" x2="-6.4" y2="6.4"/></g></svg>
+
+  <div class="L" id="intro">
+    <div id="introLine"><span class="txt">Poori team ki meeting</span></div>
+    <div id="bigT"><span class="dg" id="d1">5</span><span class="col" id="colon"><i></i><i id="dot"></i></span><span class="dg" id="d2">0</span><span class="dg" id="d3">0</span></div>
+    <div id="introLine2"><span class="txt">sirf 5 minute mein</span></div>
+  </div>
+
+  <div id="cam"><div id="breath">
+    <div id="card">
+      <div class="pill" id="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#e8eaed" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Quick sync (5 min)</span><span id="ptimer">5:00</span></div>
+      <div class="gear" id="gear"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#e8eaed" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></div>
+      <div class="tile me" id="tMe"><div class="av" id="meAv">T</div><div class="name">Tum</div></div>
+      <div class="tile" id="t0" style="left:28px;top:450px;width:423px;height:250px"><div class="av"></div><div class="name">Claude (Strategist)</div><div class="wave"><i></i><i></i><i></i></div></div>
+      <div class="tile" id="t1" style="left:469px;top:450px;width:423px;height:250px"><div class="av"></div><div class="name">Claude (Researcher)</div><div class="wave"><i></i><i></i><i></i></div></div>
+      <div class="tile" id="t2" style="left:28px;top:718px;width:423px;height:250px"><div class="av"></div><div class="name">Claude (Developer)</div><div class="wave"><i></i><i></i><i></i></div></div>
+      <div class="tile" id="t3" style="left:469px;top:718px;width:423px;height:250px"><div class="av"></div><div class="name">Claude (Intern)</div><div class="wave"><i></i><i></i><i></i></div></div>
+      <div class="cap" id="cap"><div id="capWho"></div><div id="capTxt" class="empty">Neeche kuch likho ya bolo, team jawab degi.</div></div>
+      <div class="chips" id="chips"><div class="chip" id="chip0">Is week ki priorities?</div><div class="chip">Ek reel idea chahiye</div><div class="chip">5-min sync ka agenda do</div></div>
+      <div class="bar" id="bar"><span class="ph">Team ko kuch bolo…</span>
+        <span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="#e8eaed" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+        <span class="ib send"><svg viewBox="0 0 24 24" fill="#16181d"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></span>
+        <span class="ib end"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></span></div>
+      <div id="tap"></div>
+      <div id="bubble">You're absolutely right!</div>
+    </div>
+  </div></div>
+
+  <div class="L" id="irisA"></div>
+  <div class="L" id="scrimT"></div><div class="L" id="scrimB"></div>
+  <div class="hd" id="h1"><span class="txt">4 Claude, ek hi call pe</span></div>
+  <div class="hd" id="h2"><span class="txt">Bolo ya likho</span></div>
+  <div class="hd" id="h3"><span class="txt">Har koi apne andaaz mein</span></div>
+  <div class="hd" id="h4"><span class="txt">Aur sync khatam</span></div>
+
+  <div class="L" id="fin">
+    <div class="L" id="irisB"><svg class="ghost" id="ghostB" viewBox="-12 -12 24 24"><g><line x1="0" y1="-9" x2="0" y2="9"/><line x1="-9" y1="0" x2="9" y2="0"/><line x1="-6.4" y1="-6.4" x2="6.4" y2="6.4"/><line x1="6.4" y1="-6.4" x2="-6.4" y2="6.4"/></g></svg></div>
+    <div id="rays"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="clock"><svg id="hands" viewBox="0 0 512 512"><g id="handsG"><line x1="256" y1="150" x2="256" y2="362"/><line x1="150" y1="256" x2="362" y2="256"/><line x1="181" y1="181" x2="331" y2="331"/><line x1="331" y1="181" x2="181" y2="331"/></g></svg></div>
+    <div id="wm"><span class="txt">Quick Sync</span></div>
+    <div id="tag"><span class="txt">5 minute, poori team</span></div>
+  </div>
+  <div class="L" id="grain"></div>
+  <div class="L" id="fade"></div>
+</div>
+
+<div id="ui"><button id="bp">Pause</button><button id="br">Restart</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="clockT">0.00</span></div>
+
+<script>
+(async function(){
+const W=1080,H=1920,DUR=20;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const Q=new URLSearchParams(location.search), CLEAN=Q.has('clean'), DEBUG=Q.has('debug');
+const stage=$('#stage');
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+fit();addEventListener('resize',fit);
+window.OPENER={W,H,ready:false,seek(){}};
+try{await document.fonts.ready;await Promise.all([document.fonts.load('700 100px "Bricolage Grotesque"'),document.fonts.load('500 30px Roboto')]);}catch(e){}
+
+const LOGO='<svg viewBox="0 0 24 24"><g stroke="#c96442" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></g></svg>';
+$$('.tile:not(.me) .av').forEach(a=>a.innerHTML=LOGO);
+
+/* ---------- directional motion blur (SVG) ---------- */
+const defs=$('#filters defs');let fc=0;
+function makeBlur(){const NS='http://www.w3.org/2000/svg',id='mb'+(fc++),f=document.createElementNS(NS,'filter');
+  f.id=id;f.setAttribute('x','-80%');f.setAttribute('y','-80%');f.setAttribute('width','260%');f.setAttribute('height','260%');
+  const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);defs.appendChild(f);return{url:`url(#${id})`,node:g};}
+function blurTween(tl,targets,at,from,to,dur,ax,ay,ease){const b=makeBlur(),o={v:from};
+  tl.set(targets,{filter:b.url},at);
+  tl.fromTo(o,{v:from},{v:to,duration:dur,ease:ease||'power3.out',immediateRender:false,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);
+  tl.set(targets,{filter:'none'},at+dur);}
+function split(el){const t=el.textContent;el.textContent='';const out=[];
+  t.split(' ').forEach((w,i,a)=>{const wr=document.createElement('span');wr.className='wd';
+    for(const c of w){const s=document.createElement('span');s.className='ch';s.textContent=c;wr.appendChild(s);out.push(s);}
+    el.appendChild(wr);if(i<a.length-1){const sp=document.createElement('span');sp.className='ch';sp.innerHTML='&nbsp;';el.appendChild(sp);out.push(sp);}});
+  return out;}
+const C={};$$('.txt').forEach(el=>{C[el.parentElement.id]=split(el);});
+// kata kunci oranye (warna saja, bukan sorotan bentuk)
+function tint(id,from,to){C[id].slice(from,to).forEach(c=>c.classList.add('o'));}
+tint('introLine2',5,13); C.tag.slice(0,8).forEach(c=>c.classList.add('w'));
+
+const sr=stage.getBoundingClientRect(),k=sr.width/W,dr=$('#dot').getBoundingClientRect();
+const DOT={x:(dr.left+dr.width/2-sr.left)/k,y:(dr.top+dr.height/2-sr.top)/k};
+gsap.set('#intro',{transformOrigin:`${DOT.x}px ${DOT.y}px`});
+const tl=gsap.timeline({paused:true});
+// masuk teks: dx/dy arah, axis blur searah gerak
+function inChars(tl,chars,at,{dx=0,dy=0,st=.025,dur=.55,ease='power3.out',blur=14,sc=1}={}){
+  tl.fromTo(chars,{opacity:0,x:dx,y:dy,scale:sc},{opacity:1,x:0,y:0,scale:1,duration:dur,ease,stagger:st,immediateRender:true},at);
+  const ax=dx?1:.08, ay=dy?1:.08; blurTween(tl,chars,at,blur,0,dur+st*chars.length,ax,ay);}
+function outChars(tl,chars,at,{dx=0,dy=0,st=.012,dur=.3}={}){
+  tl.to(chars,{opacity:0,x:dx,y:dy,duration:dur,ease:'power2.in',stagger:st},at);
+  blurTween(tl,chars,at,0,12,dur+st*chars.length,dx?1:.08,dy?1:.08,'power2.in');}
+
+/* ---------------- 0–3 dtk: angka 5:00 ---------------- */
+tl.fromTo('#d1',{opacity:0,x:-420},{opacity:1,x:0,duration:.6,ease:'power4.out'},.15); blurTween(tl,'#d1',.15,30,0,.6,1,.05);
+tl.fromTo('#colon',{opacity:0,scale:0},{opacity:1,scale:1,duration:.5,ease:'back.out(2.2)'},.35);
+tl.fromTo('#d2',{opacity:0,y:380},{opacity:1,y:0,duration:.6,ease:'power4.out'},.45); blurTween(tl,'#d2',.45,30,0,.6,.05,1);
+tl.fromTo('#d3',{opacity:0,x:420},{opacity:1,x:0,duration:.6,ease:'power4.out'},.6); blurTween(tl,'#d3',.6,30,0,.6,1,.05);
+inChars(tl,C.introLine,.9,{dy:-60,st:.02});
+inChars(tl,C.introLine2,1.25,{dx:-80,st:.022});
+// detik berjalan: lompatan kecil saat 5:00 → 4:59
+tl.fromTo('#bigT .dg',{y:0},{y:-26,duration:.08,ease:'power2.out',yoyo:true,repeat:1,stagger:.03,immediateRender:false},2.0);
+// push-through titik ":" → medan oranye
+outChars(tl,C.introLine,2.35,{dy:-50}); outChars(tl,C.introLine2,2.35,{dy:50});
+tl.to('#intro',{scale:9,opacity:0,duration:.6,ease:'power3.in'},2.45);
+const irA={r:0,x:DOT.x,y:DOT.y};
+const setIrA=()=>{$('#irisA').style.clipPath=`circle(${irA.r}px at ${irA.x}px ${irA.y}px)`;};
+tl.set('#irisA',{opacity:1},2.5);
+tl.fromTo(irA,{r:34},{r:2300,duration:.5,ease:'power3.in',immediateRender:false,onUpdate:setIrA},2.5);
+// iris menyusut ke avatar oranye "Tum"
+tl.set('#cam',{opacity:1},3.0);
+tl.to(irA,{r:95,x:540,y:422+132+150,duration:.6,ease:'power3.inOut',onUpdate:setIrA},3.0);
+tl.set('#irisA',{opacity:0},3.6);
+
+/* ---------------- 3–15 dtk: aplikasi ---------------- */
+gsap.set('#cam',{x:0,y:0,scale:1,opacity:0});
+gsap.set('#breath',{rotation:0});
+tl.fromTo('#pill',{opacity:0,y:-80},{opacity:1,y:0,duration:.5,ease:'back.out(1.6)'},3.3);
+tl.fromTo('#gear',{opacity:0,scale:0},{opacity:1,scale:1,duration:.45,ease:'back.out(2)'},3.4);
+tl.fromTo('#tMe .name',{opacity:0},{opacity:1,duration:.3},3.5);
+['#t0','#t1','#t2','#t3'].forEach((id,i)=>{const at=3.5+i*.16;
+  tl.fromTo(id,{opacity:0,scale:.6},{opacity:1,scale:1,duration:.55,ease:'back.out(1.7)'},at);
+  tl.fromTo(id+' .av',{scale:0},{scale:1,duration:.5,ease:'back.out(2)'},at+.08);
+  tl.fromTo(id+' .av svg',{rotation:-200},{rotation:0,duration:.75,ease:'back.out(1.4)'},at+.08);});   // tanda tangan: asterisk berputar lalu snap
+tl.fromTo(['#cap','#chips','#bar'],{opacity:0,y:60},{opacity:1,y:0,duration:.5,ease:'power3.out',stagger:.1},4.2);
+
+const cam=$('#cam');
+function camTo(at,cx,cy,s,dur,ease){tl.to(cam,{x:W/2-cx*s,y:H/2-cy*s,scale:s,duration:dur,ease:ease||'power3.inOut'},at);}
+// H1
+tl.to('#scrimT',{opacity:1,duration:.4},3.5);
+inChars(tl,C.h1,3.7,{dx:-90,st:.022});
+outChars(tl,C.h1,5.5,{dx:-60});
+// close-up ke chip, tap
+camTo(5.4,430,1380,1.75,.9);
+inChars(tl,C.h2,5.9,{dx:110,st:.03,dur:.5});
+const chip=[80+28+175,420+1176+32];
+tl.fromTo('#tap',{opacity:0,scale:1.8,left:chip[0]-80,top:chip[1]-420},{opacity:1,scale:.7,duration:.35,ease:'power2.out'},6.15);
+tl.to('#tap',{opacity:0,scale:1.4,duration:.35,ease:'power2.out'},6.5);
+tl.to('#chip0',{scale:.9,backgroundColor:'#3c4043',duration:.12,yoyo:true,repeat:1},6.4);
+camTo(6.65,540,1450,1.5,.7);
+outChars(tl,C.h2,7.4,{dx:60});
+// tim menjawab — kamera berpindah antar tile
+camTo(7.5,470,1230,1.22,.7);
+inChars(tl,C.h3,7.9,{dy:60,st:.02});
+camTo(9.1,600,1230,1.22,.6);
+camTo(10.5,450,1340,1.25,.6);
+outChars(tl,C.h3,11.6,{dy:-40});
+tl.to('#scrimT',{opacity:0,duration:.3},11.8);
+// Intern: punch-in
+camTo(11.95,740,1170,1.85,.45,'power4.out');
+tl.fromTo('#bubble',{opacity:0,scale:.3,rotation:-8},{opacity:1,scale:1,rotation:-3,duration:.5,ease:'back.out(2.2)'},12.35);
+tl.to('#bubble',{opacity:0,scale:.8,duration:.25,ease:'power2.in'},13.7);
+// timer menuju 0:00
+camTo(13.75,700,490,2.0,.65);
+tl.to('#scrimB',{opacity:1,duration:.3},13.9);
+inChars(tl,C.h4,14.0,{dy:-70,st:.03,dur:.45});
+outChars(tl,C.h4,14.85,{dy:40});
+tl.to('#scrimB',{opacity:0,duration:.3},15.0);
+
+/* ---------------- 15–20 dtk: jam → logo ---------------- */
+const tPos=[770,960];      // posisi timer di layar saat close-up
+tl.to(cam,{scale:2.6,x:W/2-760*2.6,y:H/2-490*2.6,duration:.8,ease:'power2.in'},15.0);
+tl.to('#cam',{opacity:0,duration:.45,ease:'power1.in'},15.25);
+tl.fromTo('#clock',{opacity:1,left:tPos[0],top:tPos[1],scale:.03},{left:540,top:820,scale:1,duration:.75,ease:'power3.out',immediateRender:false},15.0);
+tl.set('#clock',{opacity:1},15.0);
+gsap.set('#clock',{opacity:0});
+tl.fromTo('#handsG',{scale:0,svgOrigin:'256 256'},{scale:1,svgOrigin:'256 256',duration:.5,ease:'back.out(1.6)',immediateRender:false},15.25);
+tl.fromTo('#handsG',{rotation:0,svgOrigin:'256 256'},{rotation:810,duration:1.1,ease:'power3.out',immediateRender:false,svgOrigin:'256 256'},15.25);
+gsap.set('#handsG',{scale:0,rotation:0,svgOrigin:'256 256'});
+// jari-jari memancar → medan oranye
+$$('#rays i').forEach((r,i)=>{gsap.set(r,{rotation:i*45,scaleY:0});
+  tl.fromTo(r,{opacity:1,scaleY:0},{scaleY:1,duration:.4,ease:'power3.in',immediateRender:false},16.0+i*.015);
+  tl.set(r,{opacity:0},16.55);});
+const irB={r:280};
+const setIrB=()=>{$('#irisB').style.clipPath=`circle(${irB.r}px at 540px 820px)`;};
+tl.set('#irisB',{opacity:1},16.2);
+tl.fromTo(irB,{r:280},{r:2200,duration:.45,ease:'power3.in',immediateRender:false,onUpdate:setIrB},16.2);
+tl.to('#clock',{top:690,scale:.72,duration:.7,ease:'power3.inOut'},16.6);
+inChars(tl,C.wm,16.95,{dy:120,st:.035,dur:.6,ease:'back.out(1.5)',blur:18});
+inChars(tl,C.tag,17.55,{dx:-100,st:.022});
+tl.to('#fade',{opacity:1,duration:.4,ease:'power1.in'},19.6);
+tl.set({}, {}, DUR);
+
+/* ---------- render prosedural: fungsi murni dari t ---------- */
+const CAPS=[{t:6.45,who:'Tum',txt:'Is week ki priorities?',sp:-1},
+  {t:7.7,who:'Claude (Strategist)',txt:'Pehle launch, baaki sab baad mein',sp:0},
+  {t:9.25,who:'Claude (Researcher)',txt:'Users bhi yahi maang rahe hain',sp:1},
+  {t:10.65,who:'Claude (Developer)',txt:'Do din do, ho jayega',sp:2},
+  {t:12.1,who:'Claude (Intern)',txt:"You're absolutely right!",sp:3}];
+const tiles=[0,1,2,3].map(i=>$('#t'+i)), waves=tiles.map(t=>t.querySelector('.wave')), bars=tiles.map(t=>[...t.querySelectorAll('.wave i')]);
+const capWho=$('#capWho'),capTxt=$('#capTxt'),ptimer=$('#ptimer'),d=[$('#d1'),$('#d2'),$('#d3')];
+const gA=$('#ghostA g'),gB=$('#ghostB g'),grain=$('#grain'),glow=$('#glow'),breath=$('#breath');
+function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function timerAt(t){if(t<13.8)return 298-Math.floor(Math.max(0,t-3));const p=Math.min(1,(t-13.8)/1.15);return 287*(1-Math.pow(p,1.7));}
+function render(t){
+  // latar
+  gA.setAttribute('transform',`rotate(${t*7})`); gB.setAttribute('transform',`rotate(${-t*9})`);
+  const f=Math.floor(t*24);grain.style.backgroundPosition=`${(f*137)%300}px ${(f*71)%300}px`;
+  glow.style.transform=`translate(${Math.sin(t*.55)*120}px,${Math.cos(t*.4)*160}px) scale(${1+Math.sin(t*.8)*.06})`;
+  breath.style.transform=`scale(${1+Math.sin(t*1.1)*.006}) rotate(${Math.sin(t*.7)*.25}deg)`;
+  // angka intro
+  const v=t<2.0?['5','0','0']:['4','5','9']; d.forEach((e,i)=>{if(e.textContent!==v[i])e.textContent=v[i];});
+  // timer di pill
+  const s=timerAt(t); ptimer.textContent=fmt(s); ptimer.style.color=s<=0.5?'#c96442':'#9aa0a6';
+  // caption & speaker
+  let cur=null;for(const c of CAPS)if(t>=c.t)cur=c;
+  if(!cur){capWho.textContent='';capTxt.textContent='Neeche kuch likho ya bolo, team jawab degi.';capTxt.className='empty';}
+  else{const n=Math.min(cur.txt.length,Math.floor((t-cur.t)*32));capWho.textContent=cur.who;capTxt.className='';capTxt.textContent=cur.txt.slice(0,n)||' ';}
+  const spk=(cur&&cur.sp>=0&&t<13.75)?cur.sp:-1;
+  tiles.forEach((el,i)=>{const on=i===spk;el.classList.toggle('spk',on);waves[i].style.opacity=on?1:0;
+    if(on)bars[i].forEach((b,k)=>b.style.transform=`scaleY(${.45+.55*Math.abs(Math.sin(t*(9+k*3.1)+k))})`);});
+}
+tl.eventCallback('onUpdate',()=>render(tl.time()));
+render(0);
+
+/* ---------- player: autoplay, loop, tanpa panel ---------- */
+tl.eventCallback('onComplete',()=>{if(!CLEAN)tl.play(0);});
+function seek(t){tl.pause();tl.seek(t,false);render(t);}
+Object.assign(window.OPENER,{tl,DURATION:DUR,seek,ready:true});
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}if(e.key==='r'||e.key==='R')tl.play(0);});
+if(DEBUG){const ui=$('#ui'),sc=$('#scrub'),ck=$('#clockT');ui.classList.add('on');
+  $('#bp').onclick=()=>{tl.paused()?tl.play():tl.pause();$('#bp').textContent=tl.paused()?'Play':'Pause';};
+  $('#br').onclick=()=>tl.play(0);
+  sc.oninput=()=>{seek(sc.value/1000*DUR);$('#bp').textContent='Play';};
+  gsap.ticker.add(()=>{ck.textContent=tl.time().toFixed(2);if(!tl.paused())sc.value=tl.time()/DUR*1000;});}
+if(!CLEAN)tl.play(0);
+})();
+</script>
+</body>
+</html>
